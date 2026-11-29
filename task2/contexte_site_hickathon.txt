@@ -1,4 +1,4 @@
-Salut ! Voici le contexte pour le site du hackathon.
+Voici le contexte pour le site du hackathon.
 
 LE PROJET
 On participe au Hi!ckathon 2026 (Hi! PARIS, à l'ENSTA, du 27 au 30 novembre), dont le thème est « IA et démocratie ». Le jeu de données contient des discours parlementaires de l'Assemblée nationale, du Sénat, de la Chambre des communes britannique, du Congrès américain et du Parlement italien.
