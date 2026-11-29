@@ -1,0 +1,91 @@
+Salut ! Voici le contexte pour le site du hackathon.
+
+LE PROJET
+On participe au Hi!ckathon 2026 (Hi! PARIS, à l'ENSTA, du 27 au 30 novembre), dont le thème est « IA et démocratie ». Le jeu de données contient des discours parlementaires de l'Assemblée nationale, du Sénat, de la Chambre des communes britannique, du Congrès américain et du Parlement italien.
+Le site fait partie des livrables obligatoires (une page github.io), avec un article de 2 pages, un livre blanc d'1 page et un pitch de 3 minutes.
+
+NOTRE SUJET (TÂCHE 2, « COMPARING PARLIAMENTS »)
+Question officielle : quelles différences d'émotion entre les parlements, et qu'est-ce qui les explique ?
+Notre question : « Is France drifting toward the American "us versus them" model before 2027? »
+Autrement dit : la France glisse-t-elle vers le modèle américain du « nous contre eux » avant la présidentielle ?
+
+LE MESSAGE PRINCIPAL : « SAME WORD, OPPOSITE EFFECT »
+À Paris et à Londres, dire « we » (« nous ») va avec des discours plus positifs. À Washington, depuis les années 2000, c'est l'inverse.
+
+NOTRE RÉPONSE : « NOT YET »
+En France, « nous » rassemble encore. Mais deux signaux d'alerte sont allumés : la nuance recule depuis 2020, et le « they » (« eux ») monte depuis 2014.
+
+CE QU'IL Y AURA SUR LE SITE
+1. Une vidéo de 3:00 pour l'oral : notre pitch, en anglais, fond noir, style LaTeX.
+2. Les graphes, dans l'ordre du raisonnement (titres et explications ci-dessous).
+3. Le livre blanc, en anglais, avec les sections demandées par le sujet : Problem and challenge, Key findings, Societal value, Real-world use case, Key takeaway.
+4. L'équipe : Nawfel SHIK, Léyti JACOLOT, Oscar Moreau--Hérrillard, Rémi Pastorini, Mouloud El Arram.
+
+LES CHAPITRES DE LA VIDÉO (à mettre en liens cliquables sous la vidéo si tu veux)
+0:00  Question
+0:15  How they argue
+0:33  Who speaks
+0:48  Over time
+1:08  Main result
+1:38  Re-test with our model
+1:55  Mechanism
+2:17  Italy A
+2:30  Italy B
+2:45  Answer
+
+LES GRAPHES, DANS L'ORDRE
+Pour chaque graphe : le fichier, le titre à afficher, ce qu'il montre, et le message à retenir (à mettre en légende).
+
+1. f6_recommended.png
+   Titre : « Nuance words per heat word »
+   Ce qu'il montre : chaque année, combien de mots de nuance (hypothèses, « si », preuves, causes) les parlementaires utilisent pour un mot de chaleur (confrontation, « they », cadrage négatif). La ligne pointillée à 1 correspond à autant de nuance que de chaleur.
+   Message : le ratio baisse partout. Seul le Congrès américain passe sous 1, en 2013 : depuis, la chaleur l'emporte sur la nuance. L'Assemblée chute nettement en 2020.
+
+2. fig9_staging_profiles.png
+   Titre : « Who speaks: "I" in Washington, "we" and "you" in Paris »
+   Ce qu'il montre : un histogramme du nombre de « I », « we » et « you » pour 1 000 mots, par chambre, entre 2007 et 2019.
+   Message : le Congrès dit « I » 50 fois pour 1 000 mots, deux fois plus que Westminster. À Paris, « we » et « you » reviennent presque aussi souvent que « I » : une voix collective, qui s'adresse aux autres.
+
+3. we4_pronoun_shares_over_time.png
+   Titre : « Europe says "we" more and more; Congress shifts from "we" to "I" and to "they" »
+   Ce qu'il montre : deux panneaux. A : la part de « we » dans « we + I ». B : la part de « they » dans « they + we ». Les pointillés sont les tendances.
+   Message : en Europe, le « we » collectif progresse. Le Congrès fait l'inverse : moins de « we », et beaucoup plus de « they » depuis 2015. À l'Assemblée, le « they » reste bas mais monte depuis 2014.
+
+4. we1_effect_on_valence_by_year.png (le résultat principal, à mettre en avant)
+   Titre : « "We" goes with more positive speeches in Paris and London almost every year, and with less positive ones in Washington »
+   Ce qu'il montre : pour chaque chambre et chaque année, l'effet de « we » (à gauche) et des mots de coopération (à droite) sur la tonalité positive d'un discours. Au-dessus de zéro, le mot va avec des discours plus positifs. Chaque point vient d'une régression séparée, avec des contrôles (longueur, négation, autres pronoms…). Les bandes sont les intervalles de confiance à 95 %.
+   Message : même mot, effet opposé. Positif en Europe, négatif à Washington depuis 2000. Les mots de coopération tombent à zéro aux États-Unis.
+
+5. we_valence_retested_with_model_estimates.png
+   Titre : « Does "we" make a speech more positive? Re-tested with our model's valence estimates »
+   Ce qu'il montre : quatre petits graphes, un par chambre. Même analyse que le graphe 4, mais avec la tonalité calculée par notre propre modèle (tâche 1, en couleur), comparée à l'analyse avec le lexique NRC (pointillés gris).
+   Message : le résultat tient. « We » est positif 100 % des années à l'Assemblée et aux Communes, 87 % au Sénat, et 0 % au Congrès.
+
+6. we2_why_us_differs.png
+   Titre : « In short US remarks "we" is positive, as elsewhere. The flip happens in substantive speeches »
+   Ce qu'il montre : le lien entre « we » et la tonalité positive, selon la longueur du discours (de 25 à plus de 350 mots).
+   Message : dans les remarques courtes, « we » est positif partout, même à Washington. L'inversion n'apparaît qu'au-delà de 100 mots, dans les vrais discours de fond, où « we » ne veut plus dire « nous tous » mais « mon camp ».
+
+7. it2_left_panels_nuance_collective.png
+   Titre : « Italy 2006–22: collective "we" rises like in Europe; nuance stays flat »
+   Ce qu'il montre : l'Italie (en rose) comparée aux autres chambres, en évolution par rapport aux 5 premières années de chaque chambre. En haut, les mots de nuance ; en bas, la part de « we » collectif.
+   Message : test sur un parlement qu'on n'avait pas utilisé pour construire nos indicateurs. L'Italie se comporte comme le reste de l'Europe.
+
+8. it1_we_you_effects_by_year.png
+   Titre : « Italy behaves like Europe on "we", but "you" cools Italian speech every year, unlike France »
+   Ce qu'il montre : deux panneaux. A : l'effet de « we » sur la tonalité positive. B : l'effet de « you » sur l'intensité émotionnelle.
+   Message : sur « we », l'Italie est européenne (positif chaque année). Mais elle a sa propre signature : « you » refroidit le discours italien, contrairement à la France. Chaque parlement a sa propre grammaire émotionnelle.
+
+POUR LE STYLE
+Fond noir, texte blanc, police à empattements type LaTeX (Latin Modern ou CMU Serif).
+Une couleur par chambre :
+- Assemblée : cyan    #7FD8E8
+- Sénat     : orange  #F5A04A
+- Communes  : vert    #9BD17A
+- Congrès   : jaune   #F4E04D
+- Italie    : rose    #F08CC0
+
+À SAVOIR
+Les graphes et les chiffres de la vidéo sont encore provisoires : on mettra une version finale avec les valeurs exactes. Prévois de pouvoir remplacer facilement la vidéo et les images.
+
+Merci !
