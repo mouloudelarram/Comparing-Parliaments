@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101110">
+  <meta name="theme-color" content="#070807">
   <meta name="description" content="Comparing the emotional language of five parliaments to ask whether France is drifting toward an American us-versus-them model.">
   <title>Same word, opposite effect — Comparing Parliaments</title>
   <style>
@@ -39,178 +39,23 @@
     img, video { display: block; max-width: 100%; }
     ::selection { color: var(--paper); background: var(--cyan); }
 
-    .progress {
-      position: fixed;
-      z-index: 20;
-      inset: 0 auto auto 0;
-      width: 0;
-      height: 2px;
-      background: var(--cyan);
-    }
-    .site-header {
-      position: sticky;
-      z-index: 10;
-      top: 0;
-      border-bottom: 1px solid var(--line);
-      background: rgba(16, 17, 16, .9);
-      backdrop-filter: blur(14px);
-    }
-    .nav-wrap {
-      width: min(var(--page), calc(100% - 48px));
-      min-height: 68px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--ink);
-      text-decoration: none;
-      font-family: var(--serif);
-      font-size: 19px;
-      letter-spacing: -.03em;
-      white-space: nowrap;
-    }
-    .brand-mark {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 20px rgba(127, 216, 232, .5);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .06em;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
-    .nav-links .nav-cta { color: var(--cyan); }
-    .menu-toggle {
-      display: none;
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--ink);
-    }
-
     .wrap { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
     .hero {
-      position: relative;
       overflow: hidden;
-      padding: clamp(56px, 8vw, 106px) 0 64px;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse at 82% 1%, rgba(127, 216, 232, .09), transparent 34%),
-        radial-gradient(ellipse at 8% 10%, rgba(240, 140, 192, .06), transparent 25%);
-    }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 22px;
-      color: var(--cyan);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { width: 28px; height: 1px; background: currentColor; content: ""; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
-    h1 {
-      max-width: 920px;
-      margin-bottom: 20px;
-      font-size: clamp(43px, 7.3vw, 88px);
-      line-height: .99;
-      letter-spacing: -.055em;
-    }
-    h1 em { color: var(--cyan); font-weight: 400; }
-    .hero-intro {
-      max-width: 720px;
-      margin-bottom: 37px;
-      color: #c3c2b9;
-      font-family: var(--serif);
-      font-size: clamp(18px, 2vw, 23px);
-      line-height: 1.5;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      margin: 0 0 36px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .hero-meta span + span::before { margin-right: 20px; color: #62645e; content: "/"; }
-
-    .video-frame {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(244, 242, 235, .2);
-      border-radius: 6px;
-      background: #070807;
-      box-shadow: 0 26px 90px rgba(0, 0, 0, .35);
-    }
-    .video-frame video {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 100vh;
+      height: 100svh;
+      background: #070807;
+    }
+    .hero video {
+      width: 100%;
+      height: 100%;
+      max-width: none;
       background: #070807;
       object-fit: contain;
     }
-    .video-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 14px 18px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-    .video-caption strong { color: var(--ink); font-weight: 600; }
-    .video-caption .runtime { color: var(--cyan); white-space: nowrap; }
-    .chapters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 18px 0 0;
-      margin: 0;
-      list-style: none;
-    }
-    .chapters button {
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 11px;
-      transition: border-color .2s ease, color .2s ease, background .2s ease;
-    }
-    .chapters button:hover, .chapters button:focus-visible {
-      border-color: var(--cyan);
-      background: rgba(127, 216, 232, .08);
-      color: var(--ink);
-    }
-    .chapters time { margin-right: 6px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 
     .section { padding: clamp(72px, 10vw, 124px) 0; border-bottom: 1px solid var(--line); }
     .section-heading {
@@ -404,23 +249,7 @@
     :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 
     @media (max-width: 760px) {
-      .nav-wrap, .wrap { width: min(var(--page), calc(100% - 36px)); }
-      .nav-wrap { min-height: 62px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        position: absolute;
-        top: 61px;
-        right: 0;
-        left: 0;
-        display: none;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 18px 15px;
-        border-bottom: 1px solid var(--line);
-        background: #101110;
-      }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links a { display: block; padding: 12px 0; }
+      .wrap { width: min(var(--page), calc(100% - 36px)); }
       .section-heading { grid-template-columns: 1fr; gap: 15px; }
       .answer { grid-template-columns: 1fr; }
       .answer-label { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -434,14 +263,9 @@
       .paper-card, .paper-card:nth-child(4), .paper-card:nth-child(5) { grid-column: span 1; }
       .paper-card:last-child { grid-column: 1 / -1; }
       .method-note { grid-template-columns: 1fr; gap: 8px; }
-      .hero-meta span + span::before { margin-right: 12px; }
     }
     @media (max-width: 480px) {
-      .wrap, .nav-wrap { width: calc(100% - 32px); }
-      .hero { padding-top: 54px; }
-      .video-caption { align-items: flex-start; flex-direction: column; gap: 4px; }
-      .chapters { gap: 6px; }
-      .chapters button { padding: 6px 8px; font-size: 10px; }
+      .wrap { width: calc(100% - 32px); }
       .warning-signals { grid-template-columns: 1fr; }
       .paper-grid { grid-template-columns: 1fr; }
       .paper-card, .paper-card:nth-child(4), .paper-card:nth-child(5), .paper-card:last-child { grid-column: 1; min-height: 0; }
@@ -454,51 +278,12 @@
   </style>
 </head>
 <body>
-  <div class="progress" id="reading-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <nav class="nav-wrap" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Comparing Parliaments</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#answer">The answer</a></li>
-        <li><a href="#evidence">Evidence</a></li>
-        <li><a href="#white-paper">White paper</a></li>
-        <li><a class="nav-cta" href="#team">The team</a></li>
-      </ul>
-    </nav>
-  </header>
-
   <main id="top">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="wrap">
-        <p class="eyebrow">Hi!ckathon 2026 · AI &amp; democracy</p>
-        <h1 id="page-title">Is France drifting toward the American <em>“us vs. them”</em> model?</h1>
-        <p class="hero-intro">Five parliaments. One deceptively simple word. A closer look at how “we” changes the emotional temperature of political speech.</p>
-        <p class="hero-meta"><span>Comparing Parliaments</span><span>Research pitch · 3 minutes</span><span>Paris, 2026</span></p>
-
-        <div class="video-frame">
-          <video id="pitch-video" controls preload="metadata" playsinline aria-label="Three-minute research pitch: Comparing Parliaments">
-            <source src="graph/pitch_v2_3min.mp4" type="video/mp4">
-            Your browser does not support embedded video. You can still explore the research and figures below.
-          </video>
-          <div class="video-caption">
-            <strong>Same word, opposite effect.</strong>
-            <span class="runtime">Watch the 3-minute pitch</span>
-          </div>
-        </div>
-        <ol class="chapters" aria-label="Video chapters">
-          <li><button type="button" data-time="0"><time>00:00</time>Question</button></li>
-          <li><button type="button" data-time="15"><time>00:15</time>How they argue</button></li>
-          <li><button type="button" data-time="33"><time>00:33</time>Who speaks</button></li>
-          <li><button type="button" data-time="48"><time>00:48</time>Over time</button></li>
-          <li><button type="button" data-time="68"><time>01:08</time>Main result</button></li>
-          <li><button type="button" data-time="98"><time>01:38</time>Our model</button></li>
-          <li><button type="button" data-time="115"><time>01:55</time>Mechanism</button></li>
-          <li><button type="button" data-time="137"><time>02:17</time>Italy A</button></li>
-          <li><button type="button" data-time="150"><time>02:30</time>Italy B</button></li>
-          <li><button type="button" data-time="165"><time>02:45</time>Answer</button></li>
-        </ol>
-      </div>
+    <section class="hero" aria-label="Opening research pitch">
+      <video autoplay muted loop playsinline preload="auto" aria-label="Three-minute research pitch: Comparing Parliaments">
+        <source src="graph/pitch_v2_3min.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
     </section>
 
     <section class="section" id="answer" aria-labelledby="answer-title">
@@ -727,37 +512,5 @@
     </div>
   </footer>
 
-  <script>
-    const video = document.getElementById("pitch-video");
-    document.querySelectorAll(".chapters button").forEach((button) => {
-      button.addEventListener("click", () => {
-        video.currentTime = Number(button.dataset.time);
-        video.play();
-      });
-    });
-
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.getElementById("nav-links");
-    menuToggle.addEventListener("click", () => {
-      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isOpen));
-      navLinks.classList.toggle("open", !isOpen);
-    });
-    navLinks.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        navLinks.classList.remove("open");
-      }
-    });
-
-    const progress = document.getElementById("reading-progress");
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
-    };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    updateProgress();
-  </script>
 </body>
 </html>
